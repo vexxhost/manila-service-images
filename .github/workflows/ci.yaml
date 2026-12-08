@@ -98,7 +98,6 @@ jobs:
             MANILA_SERVICE_IMAGE_ENABLED=True
             MANILA_SERVICE_IMAGE_URL=file://${{ github.workspace }}/manila-service-image.qcow2
             MANILA_SERVICE_IMAGE_NAME=manila-service-image
-            MANILA_USE_SERVICE_INSTANCE_PASSWORD=True
             MANILA_USE_UWSGI=False
             MANILA_INSTALL_TEMPEST_PLUGIN_SYSTEMWIDE=True
             TEMPEST_USE_TEST_ACCOUNTS=True
@@ -114,7 +113,6 @@ jobs:
             multi_backend=false
             image_with_share_tools=manila-service-image
             image_username=manila
-            image_password=manila
             client_vm_flavor_ref=100
 
       - name: Run Manila smoke test

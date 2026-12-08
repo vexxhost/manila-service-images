@@ -25,7 +25,6 @@ MANILA_IMAGE_NAME=${MANILA_IMAGE_NAME:-manila-service-image}
 MANILA_IMAGE_OUTPUT=${MANILA_IMAGE_OUTPUT:-${ROOT_DIR}/${MANILA_IMAGE_NAME}.qcow2}
 MANILA_IMAGE_ARCH=${MANILA_IMAGE_ARCH:-amd64}
 MANILA_USER=${MANILA_USER:-manila}
-MANILA_PASSWORD=${MANILA_PASSWORD:-manila}
 MANILA_USER_AUTHORIZED_KEYS=${MANILA_USER_AUTHORIZED_KEYS:-None}
 DHCP_TIMEOUT=${DHCP_TIMEOUT:-300}
 
@@ -58,11 +57,11 @@ if [[ -n "${MANILA_IMAGE_ELEMENTS_COMMIT:-}" ]]; then
     fi
 fi
 
-export ELEMENTS_PATH="${checkout}/elements"
+export ELEMENTS_PATH="${ROOT_DIR}/elements:${checkout}/elements"
 export DIB_DEFAULT_INSTALLTYPE=package
 export DIB_RELEASE="${MANILA_IMAGE_RELEASE}"
 export DIB_MANILA_USER_USERNAME="${MANILA_USER}"
-export DIB_MANILA_USER_PASSWORD="${MANILA_PASSWORD}"
+export DIB_MANILA_USER_PASSWORD=""
 export DIB_MANILA_USER_AUTHORIZED_KEYS="${MANILA_USER_AUTHORIZED_KEYS}"
 export DIB_DHCP_TIMEOUT="${DHCP_TIMEOUT}"
 
@@ -73,6 +72,6 @@ disk-image-create \
     -a "${MANILA_IMAGE_ARCH}" \
     -o "${output_base}" \
     "${extra_dib_args[@]}" \
-    vm manila-ubuntu-minimal dhcp-all-interfaces manila-ssh ubuntu-nfs ubuntu-cifs
+    vm manila-ubuntu-minimal dhcp-all-interfaces manila-ssh manila-sshd ubuntu-nfs ubuntu-cifs
 
 test -f "${output_base}.qcow2"

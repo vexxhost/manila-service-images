@@ -9,12 +9,14 @@ previously lived in Atmosphere:
 
 ```shell
 disk-image-create -o manila-service-image.qcow2 \
-  vm manila-ubuntu-minimal dhcp-all-interfaces manila-ssh ubuntu-nfs ubuntu-cifs
+  vm manila-ubuntu-minimal dhcp-all-interfaces manila-ssh manila-sshd ubuntu-nfs ubuntu-cifs
 ```
 
-There are no local Diskimage Builder elements in this repository. The upstream
-elements ref and commit are pinned in [`versions.env`](versions.env) so Renovate
-can open a normal pull request when upstream `master` moves.
+The upstream elements ref and commit are pinned in [`versions.env`](versions.env)
+so Renovate can open a normal pull request when upstream `master` moves. A small
+local [`manila-sshd`](elements/manila-sshd) element configures `sshd` for
+keypair-only authentication, matching the Nova metadata key injection provided
+by `manila-ssh`.
 
 ## Releases
 
